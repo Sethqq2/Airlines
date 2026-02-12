@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryanair | Company Overview</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f9;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #073590;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    header h1 { font-size: 2.5rem; }
+
+    nav {
+      background: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #073590;
+      font-weight: bold;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    section {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    h2 { color: #073590; margin-bottom: 1rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: #eef2fb;
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .card h3 { color: #073590; margin-bottom: 0.5rem; }
+
+    iframe {
+      width: 100%;
+      height: 315px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      background: #073590;
+      color: white;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Ryanair</h1>
+  <p>Europe's Low Fares Airline</p>
+</header>
+
+<nav>
+  <a href="#values">Values</a>
+  <a href="#vision">Vision & Mission</a>
+  <a href="#services">Services</a>
+  <a href="#media">Media</a>
+</nav>
+
+<section id="values">
+  <h2>Company Values</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Safety First</h3>
+      <p>Non-negotiable safety management systems, recurrent training and a modern fleet keep risk low; safety KPIs cascade to bases and crews and outweigh schedule pressures.</p>
+    </div>
+
+    <div class="card">
+      <h3>Lowest Fares & Value</h3>
+      <p>Ruthless cost control, high seat density and direct online distribution sustain Europe’s lowest average fares; ancillary bundles let customers pay only for extras.</p>
+    </div>
+
+    <div class="card">
+      <h3>Cost Discipline & Simplicity</h3>
+      <p>Standardized processes, single-class cabins and high utilization (often >10 hours/day) keep unit costs low and operations repeatable at scale.</p>
+    </div>
+
+    <div class="card">
+      <h3>Punctuality & Reliability</h3>
+      <p>Schedule design, spare-aircraft allocation and tight ground ops defend on-time performance; real-time operations control minimizes knock-on delays despite ATC disruption.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <h2>Vision & Mission</h2>
+  <p><strong>Vision:</strong> To become Europe’s most profitable and preferred low-cost airline while leading on sustainability.</p>
+  <p><strong>Mission Statement:</strong> To deliver the lowest fares with uncompromised safety and punctuality.</p>
+</section>
+
+<section id="services">
+  <h2>Services and Products</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>European Flights</h3>
+      <p>Low-cost flights across hundreds of destinations throughout Europe.</p>
+    </div>
+
+    <div class="card">
+      <h3>Priority Boarding</h3>
+      <p>Faster boarding and additional cabin baggage options.</p>
+    </div>
+
+    <div class="card">
+      <h3>Holiday Packages</h3>
+      <p>Travel packages including flights, hotels, and car hire services.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ancillary Services</h3>
+      <p>Seat selection, extra baggage, travel insurance, and onboard purchases.</p>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <h2>Videos & Online Resources</h2>
+  <p>Explore Ryanair through videos and official digital platforms.</p>
+
+  <div class="grid">
+    <iframe src="https://www.youtube.com/embed/WhY2KDODXeQ" title="Ryanair Video" allowfullscreen></iframe>
+
+    <div class="card">
+      <h3>Official Website</h3>
+      <p>Visit the Ryanair official website for bookings, check-in, and travel updates.</p>
+      <p><strong>Website:</strong> www.ryanair.com</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Ryanair (Educational Sample Website)</p>
+</footer>
+
+</body>
+</html>

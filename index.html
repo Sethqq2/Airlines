@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airlines</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1976d2;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            perspective: 800px;
+        }
+
+        .nav-item a {
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .nav-item img {
+            width: 160px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .nav-item span {
+            display: inline-block;
+            background: #0d47a1;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* 3D hover effect */
+        .nav-item:hover img,
+        .nav-item:hover span {
+            transform: rotateX(12deg) rotateY(-12deg) translateZ(20px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-item">
+            <a href="BA.html">
+                <img src="BAimage.png" alt="British Airways Aircraft">
+                <span>British Airways</span>
+            </a>
+        </div>
+
+        <div class="nav-item">
+            <a href="Rayanair.html">
+                <img src="RyanairImage.png" alt="Ryanair Aircraft">
+                <span>Ryanair</span>
+            </a>
+        </div>
+
+        <div class="nav-item">
+            <a href="Airline comparison.html">
+                <span>Customer Service</span>
+            </a>
+        </div>
+            
+    </nav>
+
+</body>
+</html>

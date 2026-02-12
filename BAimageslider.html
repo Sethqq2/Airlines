@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSAP Image Slider – Autoplay</title>
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+    }
+
+    .slider {
+      position: relative;
+      width: 75vw;
+      max-width: 900px;
+      height: 420px;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: translateX(100%);
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 14px;
+      z-index: 10;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.85);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slider" id="slider">
+    <div class="slide" style="background-image:url(baPICTURES1.jpg)"></div>
+    <div class="slide" style="background-image:url('BApictures2.jpg')"></div>
+    <div class="slide" style="background-image:url('BApictures3.png')"></div>
+    <div class="slide" style="background-image:url('BApictures4.jpg')"></div>
+    <div class="slide" style="background-image:url('BApictures5.png')"></div>
+
+
+<div class="controls">
+      <button id="prev">Prev</button>
+      <button id="next">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const slider = document.getElementById('slider');
+    let current = 0;
+    let autoPlay;
+
+    // initial slide
+    gsap.set(slides[0], { x: '0%' });
+
+    function showSlide(index, direction = 1) {
+      if (index === current) return;
+
+      const currentSlide = slides[current];
+      const nextSlide = slides[index];
+
+      gsap.to(currentSlide, {
+        x: -100 * direction + '%',
+        duration: 0.7,
+        ease: 'power3.inOut'
+      });
+
+      gsap.fromTo(
+        nextSlide,
+        { x: 100 * direction + '%' },
+        { x: '0%', duration: 0.7, ease: 'power3.inOut' }
+      );
+
+      current = index;
+    }
+
+    function nextSlide() {
+      const nextIndex = (current + 1) % slides.length;
+      showSlide(nextIndex, 1);
+    }
+
+    function prevSlide() {
+      const prevIndex = (current - 1 + slides.length) % slides.length;
+      showSlide(prevIndex, -1);
+    }
+
+    document.getElementById('next').addEventListener('click', () => {
+      nextSlide();
+      resetAutoplay();
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      prevSlide();
+      resetAutoplay();
+    });
+
+    function startAutoplay() {
+      autoPlay = setInterval(nextSlide, 3000);
+    }
+
+    function resetAutoplay() {
+      clearInterval(autoPlay);
+      startAutoplay();
+    }
+
+    slider.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    slider.addEventListener('mouseleave', startAutoplay);
+
+    startAutoplay();
+  </script>
+
+</body>
+</html>
